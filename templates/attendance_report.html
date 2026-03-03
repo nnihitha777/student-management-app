@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance Report{% endblock %}
+
+{% block content %}
+<div class="card" style="width: 90%; max-width: 900px;">
+    <h2>Attendance Report</h2>
+
+    <table border="1" cellpadding="10" style="width:100%; border-collapse: collapse;">
+        <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Present</th>
+            <th>Total Classes</th>
+            <th>Attendance %</th>
+            <th>Status</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.roll }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.dept }}</td>
+            <td>{{ s.present }}</td>
+            <td>{{ s.total }}</td>
+
+            {% if s.percentage < 75 %}
+                <td style="color:red; font-weight:bold;">
+                    {{ s.percentage }}%
+                </td>
+                <td style="color:red; font-weight:bold;">
+                    Low Attendance
+                </td>
+            {% else %}
+                <td style="color:green; font-weight:bold;">
+                    {{ s.percentage }}%
+                </td>
+                <td style="color:green; font-weight:bold;">
+                    Good
+                </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+{% endblock %}

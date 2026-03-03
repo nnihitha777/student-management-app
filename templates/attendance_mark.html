@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Mark Attendance</h2>
+
+    <form method="post">
+        <p><b>Roll:</b> {{ student.roll }}</p>
+        <p><b>Name:</b> {{ student.name }}</p>
+
+        <label>
+            <input type="radio" name="status" value="Present" required> Present
+        </label>
+        <br><br>
+        <label>
+            <input type="radio" name="status" value="Absent"> Absent
+        </label>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}

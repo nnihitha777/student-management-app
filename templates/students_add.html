@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+
+<div class="card">
+<h2>Add Student</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST" class="student-form">
+
+<input type="text" name="roll" placeholder="Roll Number" value="{{ roll or '' }}" required>
+<input type="text" name="name" placeholder="Student Name" value="{{ name or '' }}" required>
+<input type="text" name="dept" placeholder="Department" value="{{ dept or '' }}" required>
+
+<input type="email" name="email" placeholder="Email">
+<input type="text" name="phone" placeholder="Phone Number">
+<textarea name="address" placeholder="Address"></textarea>
+
+<button type="submit">Add Student</button>
+
+</form>
+
+<a href="/students" class="btn">View Student Records →</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Student Records{% endblock %}
+
+{% block content %}
+
+<h2>Student Records</h2>
+
+{% if session.role == 'admin' %}
+    <a href="{{ url_for('add_student') }}" class="btn">➕ Add Student</a>
+{% endif %}
+
+<div class="table-container">
+<table border="1" cellpadding="10" style="margin-top:20px;">
+    <tr>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Action</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.roll }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.dept }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.address }}</td>
+        <td>
+            {% if session.role == 'teacher' %}
+                <a href="{{ url_for('mark_present', id=s.id) }}">Present</a> |
+                <a href="{{ url_for('mark_absent', id=s.id) }}">Absent</a>
+            {% endif %}
+
+            {% if session.role == 'admin' %}
+                <a href="{{ url_for('edit_student', id=s.id) }}">Edit</a> |
+                <a href="{{ url_for('delete', id=s.id) }}"
+                   onclick="return confirm('Delete student?')">Delete</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

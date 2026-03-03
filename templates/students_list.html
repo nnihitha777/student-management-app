@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Student Records{% endblock %}
+
+{% block content %}
+
+<div class="card">
+<h2>Student Records</h2>
+
+<a href="/students/add" class="btn">Add New Student →</a>
+<form method="GET" action="/students">
+    <input 
+        type="text" 
+        name="q" 
+        placeholder="Search by roll or name"
+        value="{{ request.args.get('q','') }}"
+    >
+    <button type="submit">Search</button>
+</form>
+
+
+{% include "records.html" %}
+</div>
+
+{% endblock %}

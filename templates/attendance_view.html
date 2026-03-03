@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance Records{% endblock %}
+
+{% block content %}
+<div class="card">
+
+<h2>Attendance Records</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r.roll }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.date }}</td>
+        <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+<h2>Attendance Percentage</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Present Days</th>
+        <th>Total Days</th>
+        <th>Percentage</th>
+    </tr>
+
+    {% for p in percentages %}
+    <tr>
+        <td>{{ p.roll }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.present }}</td>
+        <td>{{ p.total }}</td>
+        <td>{{ p.percentage }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/students" class="btn">Back to Students</a>
+
+</div>
+{% endblock %}

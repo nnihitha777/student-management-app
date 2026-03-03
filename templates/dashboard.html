@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome {{ session.user }} ({{ role }})</h2>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Average Attendance</h3>
+            <p>{{ avg_attendance }}%</p>
+        </div>
+
+        <div class="stat-card danger">
+            <h3>Below 75%</h3>
+            <p>{{ low_attendance }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
